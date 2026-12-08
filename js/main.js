@@ -55,3 +55,30 @@ if (menuGrid) {
     savedCount.textContent = savedIds.length;
   });
 }
+
+// Fill the detail page with the selected item or the first item by default.
+function showDetails() {
+  const id = new URLSearchParams(window.location.search).get("item");
+  const matches = items.filter(item => item.id === id);
+  const item = matches.length > 0 ? matches[0] : items[0];
+  const image = document.querySelector("#itemImage");
+  image.src = item.image;
+  image.alt = item.alt;
+  document.querySelector("#itemTitle").textContent = item.title;
+  document.querySelector("#itemLead").textContent = item.description;
+  document.querySelector("#itemOverview").textContent = item.serving;
+  document.querySelector("#itemCategory").textContent = item.category;
+  document.querySelector("#itemPrice").textContent = priceLabel(item.price);
+  document.querySelector("#itemIngredients").textContent = item.ingredients;
+  const servingInfo = document.querySelector("#servingInfo");
+  servingInfo.textContent = "This item is part of the " + item.category.toLowerCase() +
+    " menu. Visit the contact page to ask about substitutions.";
+  const button = document.querySelector("#readBtn");
+  button.addEventListener("click", () => {
+    servingInfo.hidden = !servingInfo.hidden;
+    button.setAttribute("aria-expanded", !servingInfo.hidden);
+    button.textContent = servingInfo.hidden ? "Read more" : "Show less";
+  });
+}
+
+if (document.querySelector("#itemTitle")) showDetails();

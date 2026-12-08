@@ -1,3 +1,19 @@
+const themeBtn = document.querySelector("#themeBtn");
+const savedCount = document.querySelector("#savedCount");
+const menuGrid = document.querySelector("#menuGrid");
+const savedIds = [];
+
+// Apply the theme and keep its control in sync.
+function setTheme(isDark) {
+  document.documentElement.setAttribute("data-bs-theme", isDark ? "dark" : "light");
+  themeBtn.textContent = isDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", isDark);
+}
+
+themeBtn.addEventListener("click", () => {
+  setTheme(document.documentElement.getAttribute("data-bs-theme") !== "dark");
+});
+
 // Format a menu price in Canadian dollars.
 function priceLabel(price) {
   return price === 0 ? "Free" : "$" + price.toFixed(2);
@@ -15,11 +31,27 @@ function cardHTML(item) {
           <p>${item.description}</p>
           <div class="card-actions mt-auto">
             <a class="btn-solid theme-primary" href="detail.html?item=${item.id}" aria-label="Details for ${item.title}">Details</a>
+            <button type="button" class="btn-subtle theme-secondary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
           </div>
         </div>
       </article>
     </div>`;
 }
 
-const menuGrid = document.querySelector("#menuGrid");
-if (menuGrid) menuGrid.innerHTML = items.map(cardHTML).join("");
+if (menuGrid) {
+  menuGrid.innerHTML = items.map(cardHTML).join("");
+  menuGrid.addEventListener("click", event => {
+    const button = event.target.closest(".save-btn");
+    if (!button) return;
+    const id = button.dataset.id;
+    const isSaved = button.classList.toggle("is-saved");
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    button.textContent = isSaved ? "Saved" : "Save";
+    button.setAttribute("aria-pressed", isSaved);
+    savedCount.textContent = savedIds.length;
+  });
+}

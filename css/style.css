@@ -57,6 +57,16 @@ dialog.drawer { color: var(--ink); background: var(--surface); max-width: min(22
 .hero .btn-solid { background: var(--bs-primary-bg); color: var(--bs-primary-contrast); }
 .menu-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
 .menu-card .eyebrow { color: var(--accent); }
+[data-bs-theme="dark"] {
+  --paper: #211813;
+  --surface: #34261e;
+  --ink: #fff0df;
+  --quiet: #e7c8ac;
+  --line: #826552;
+  --accent: #ffbd95;
+}
+.menu-card { background: var(--surface); color: var(--ink); }
+.save-btn.is-saved { outline: 2px solid var(--accent); }
 .menu-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .card-actions { display: flex; flex-wrap: wrap; gap: var(--space); }
 .site-footer { display: flex; flex-wrap: wrap; gap: var(--space); justify-content: space-between; padding-block: 1.25rem; border-top: 1px solid var(--line); }

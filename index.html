@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +20,8 @@
 <a href="detail.html">Details</a>
 <a href="contact.html">Contact</a></div>
       <div class="nav-actions d-flex align-items-center gap-2">
+        <span class="saved-count" role="status">Saved: <span id="savedCount">0</span></span>
+        <button class="btn-subtle theme-secondary" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
         <button class="btn-subtle theme-secondary drawer-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#menuDrawer" aria-controls="menuDrawer">Menu</button>
       </div>
     </nav>

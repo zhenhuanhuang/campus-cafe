@@ -82,3 +82,27 @@ function showDetails() {
 }
 
 if (document.querySelector("#itemTitle")) showDetails();
+
+const form = document.querySelector("#contactForm");
+if (form) {
+  const message = document.querySelector("#message");
+  const messageCount = document.querySelector("#messageCount");
+  const status = document.querySelector("#formStatus");
+
+  // Update the character counter after typing or resetting the form.
+  function updateCount() {
+    messageCount.textContent = `${message.value.length} / ${message.maxLength} characters`;
+  }
+
+  message.addEventListener("input", updateCount);
+  form.addEventListener("input", () => {
+    status.textContent = "";
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.querySelector("#firstName").value;
+    status.textContent = `Thanks, ${name}! Your form passed validation. This demo did not send a message.`;
+    form.reset();
+    updateCount();
+  });
+}

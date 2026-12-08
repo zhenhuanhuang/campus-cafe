@@ -32,7 +32,27 @@
     <section class="hero p-4 my-4" aria-labelledby="heroTitle">
       <div>
   <main class="container my-4" id="main">
-    <h1>Menu Item Details</h1>
+    <a href="index.html#menu">Back to the menu</a>
+    <h1 id="itemTitle" class="mt-3">Menu item details</h1>
+    <p id="itemLead" class="lead"></p>
+    <div class="row g-4">
+      <section class="col-12 md:col-8" aria-labelledby="overviewTitle">
+        <h2 id="overviewTitle" class="mt-4">Overview</h2>
+        <p id="itemOverview"></p>
+        <p id="servingInfo" class="mt-3" hidden></p>
+        <h2 class="mt-4">Frequently asked questions</h2>
+        <div class="accordion">
+          <details class="accordion-item"><summary class="accordion-header">Where can I ask about ingredients?</summary><div class="accordion-body"><a href="contact.html">Use the contact form</a> to ask about ingredients or substitutions.</div></details>
+          <details class="accordion-item"><summary class="accordion-header">Can I order through this website?</summary><div class="accordion-body">This course demo lets you browse and save menu items. It does not take orders.</div></details>
+        </div>
+      </section>
+      <aside class="col-12 md:col-4" aria-labelledby="factsTitle">
+        <div class="panel">
+          <h2 id="factsTitle">At a glance</h2>
+          <dl class="item-facts"><dt>Category</dt><dd id="itemCategory"></dd><dt>Price</dt><dd id="itemPrice"></dd><dt>Ingredients</dt><dd id="itemIngredients"></dd></dl>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="container site-footer"><span>Campus Café</span><span>CCT360 Project 2 · Demo café</span></footer>
 </body>

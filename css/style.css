@@ -55,6 +55,10 @@ dialog.drawer { color: var(--ink); background: var(--surface); max-width: min(22
 #menuDrawer::backdrop { transition: none; }
 .hero { background: var(--coffee); color: var(--cream); border-radius: var(--radius); }
 .hero .btn-solid { background: var(--bs-primary-bg); color: var(--bs-primary-contrast); }
+.menu-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+.menu-card .eyebrow { color: var(--accent); }
+.menu-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-actions { display: flex; flex-wrap: wrap; gap: var(--space); }
 .site-footer { display: flex; flex-wrap: wrap; gap: var(--space); justify-content: space-between; padding-block: 1.25rem; border-top: 1px solid var(--line); }
 @media (max-width: 767px) {
   .site-header .navbar { grid-template-columns: minmax(0, 1fr); }

@@ -5,11 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Details | Campus Café</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
-  <main class="container my-4">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar container d-flex align-items-center justify-content-between gap-3" aria-label="Main navigation">
+      <a class="brand" href="index.html">Campus Café</a>
+      <div class="desktop-nav"><a href="index.html">Menu</a>
+<a href="detail.html" aria-current="page">Details</a>
+<a href="contact.html">Contact</a></div>
+      <div class="nav-actions d-flex align-items-center gap-2">
+        <button class="btn-subtle theme-secondary drawer-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#menuDrawer" aria-controls="menuDrawer">Menu</button>
+      </div>
+    </nav>
+    <dialog class="drawer" id="menuDrawer" aria-labelledby="drawerTitle">
+      <div class="drawer-header"><h2 id="drawerTitle">Campus Café</h2><button class="btn-subtle theme-secondary" type="button" data-bs-dismiss="drawer">Close</button></div>
+      <nav class="drawer-body" aria-label="Mobile navigation"><a href="index.html">Menu</a>
+<a href="detail.html" aria-current="page">Details</a>
+<a href="contact.html">Contact</a></nav>
+    </dialog>
+  </header>
+  <main class="container" id="main">
+    <section class="hero p-4 my-4" aria-labelledby="heroTitle">
+      <div>
+  <main class="container my-4" id="main">
     <h1>Menu Item Details</h1>
   </main>
+  <footer class="container site-footer"><span>Campus Café</span><span>CCT360 Project 2 · Demo café</span></footer>
 </body>
 </html>

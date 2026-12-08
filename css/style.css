@@ -1,0 +1,64 @@
+:root {
+  --paper: #f8f1e6;
+  --surface: #fffaf1;
+  --ink: #301f17;
+  --quiet: #604638;
+  --line: #d7bda6;
+  --coffee: #51301f;
+  --accent: #884027;
+  --cream: #fff3db;
+  --space: 1rem;
+  --radius: 1rem;
+  --bs-primary-base: #884027;
+  --bs-primary-bg: var(--bs-primary-base);
+  --bs-primary-contrast: #fffaf1;
+  --bs-primary-fg: var(--accent);
+}
+body { background: var(--paper); color: var(--ink); }
+h1, h2, h3, .brand { font-family: Georgia, serif; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.75rem); line-height: 1.02; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #21769d !important; outline-offset: 3px; }
+.skip-link { position: absolute; top: 0; left: 1rem; transform: translateY(-150%); background: var(--surface); z-index: 10; padding: .5rem; }
+.skip-link:focus { transform: none; }
+.site-header { background: var(--coffee); color: var(--cream); padding-block: .65rem; }
+.site-header .navbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  background: transparent;
+  color: var(--cream);
+}
+.brand { color: var(--cream); font-size: 1.45rem; font-weight: bold; text-decoration: none; }
+.brand:hover, .desktop-nav a:hover { color: white; }
+.desktop-nav { display: flex; gap: .35rem; }
+.desktop-nav a {
+  color: var(--cream);
+  padding: .4rem .7rem;
+  border-radius: .5rem;
+  text-decoration: none;
+}
+.desktop-nav a:hover, .desktop-nav a[aria-current="page"] {
+  background: #704831;
+  color: #fff3db;
+}
+a[aria-current="page"] { font-weight: 700; text-decoration-thickness: .16em; }
+.nav-actions { justify-self: end; flex-wrap: wrap; }
+.saved-count { color: var(--cream); white-space: nowrap; font-size: .9rem; }
+.site-header :focus-visible { outline-color: #ffd298 !important; }
+.navbar .btn-subtle { color: #301f17; background: var(--cream); }
+.navbar .btn-subtle:hover { background: #f3cead; }
+.drawer-trigger { display: none; }
+dialog.drawer { color: var(--ink); background: var(--surface); max-width: min(22rem, 90vw); }
+/* Release the backdrop and menu button immediately when the drawer closes. */
+#menuDrawer { --bs-drawer-transition-duration: 0s; }
+#menuDrawer,
+#menuDrawer::backdrop { transition: none; }
+.hero { background: var(--coffee); color: var(--cream); border-radius: var(--radius); }
+.hero .btn-solid { background: var(--bs-primary-bg); color: var(--bs-primary-contrast); }
+.site-footer { display: flex; flex-wrap: wrap; gap: var(--space); justify-content: space-between; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .site-header .navbar { grid-template-columns: minmax(0, 1fr); }
+  .nav-actions { justify-self: start; }
+  .desktop-nav { display: none; }
+  .drawer-trigger { display: inline-flex; }
+}
